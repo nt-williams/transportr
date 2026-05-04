@@ -140,13 +140,7 @@ TransportTask <- R6Class("TransportTask",
       assert_number(folds, lower = 1, finite = TRUE)
 
       if (folds == 1) {
-        folded <- list(list(
-          v = 1,
-          training_set = 1:nrow(self$backend),
-          validation_set = 1:nrow(self$backend)
-        ))
-
-        return(folded)
+        return(make_folds(self$backend, V = folds))
       }
 
       if (is.null(self$col_roles$id) & self$outcome_type == "binomial") {
@@ -161,7 +155,7 @@ TransportTask <- R6Class("TransportTask",
         return(folded)
       }
 
-      origami::make_folds(self$backend, V = folds)
+      make_folds(self$backend, V = folds)
     }
   )
 )
